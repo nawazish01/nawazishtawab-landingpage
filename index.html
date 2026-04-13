@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawazish Tawab — Performance Marketing Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --p1: #7678ec;
+    --p2: #518df7;
+    --p3: #2cb1e3;
+    --p4: #35cbbb;
+    --p5: #5dda78;
+    --bg: #edf3f3;
+    --white: #ffffff;
+    --heading: #111827;
+    --body: #4b5563;
+    --muted: #9ca3af;
+    --border: rgba(0,0,0,0.07);
+    --gradient: linear-gradient(90deg, #7678ec, #518df7, #2cb1e3, #35cbbb, #5dda78);
+    --gradient-diag: linear-gradient(135deg, #7678ec, #518df7, #2cb1e3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 64px;
+    background: rgba(237,243,243,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-size: 17px;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--body); text-decoration: none;
+    font-size: 13px; font-weight: 400; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--heading); }
+
+  .nav-cta {
+    background: var(--heading); border: none; color: #fff;
+    padding: 10px 24px; border-radius: 100px;
+    font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--p1); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 64px 100px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Big soft blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  .blob-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #7678ec, transparent 70%);
+    top: -120px; right: -80px;
+    opacity: 0.12;
+  }
+  .blob-2 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, #35cbbb, transparent 70%);
+    bottom: -60px; left: 5%;
+    opacity: 0.1;
+  }
+  .blob-3 {
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, #518df7, transparent 70%);
+    top: 50%; right: 30%;
+    opacity: 0.07;
+  }
+
+  /* Dot grid overlay top-right */
+  .dot-grid {
+    position: absolute;
+    top: 80px; right: 60px;
+    width: 180px; height: 180px;
+    background-image: radial-gradient(circle, rgba(118,120,236,0.22) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    pointer-events: none;
+  }
+
+  /* Thin gradient line accent */
+  .accent-line {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient);
+    opacity: 0.5;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px 6px 10px;
+    font-size: 12px; font-weight: 500; color: var(--body);
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #5dda78; flex-shrink: 0;
+    animation: pulse 2.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(93,218,120,0.5); }
+    50% { box-shadow: 0 0 0 5px rgba(93,218,120,0); }
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    color: var(--heading);
+    margin-bottom: 22px;
+  }
+
+  .gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 16px; color: var(--body); line-height: 1.75;
+    max-width: 500px; margin-bottom: 40px; font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gradient-diag); color: #fff;
+    padding: 14px 30px; border-radius: 100px;
+    font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none; text-decoration: none;
+    transition: all 0.25s; box-shadow: 0 4px 20px rgba(118,120,236,0.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(118,120,236,0.4); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--heading); font-size: 14px; font-weight: 500;
+    text-decoration: none; background: var(--white);
+    border: 1px solid var(--border); padding: 13px 26px;
+    border-radius: 100px; transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .btn-ghost:hover { border-color: rgba(118,120,236,0.35); color: var(--p1); transform: translateY(-1px); }
+
+  /* Hero Card */
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 12%; right: 12%;
+    height: 2px;
+    background: var(--gradient);
+  }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px; }
+
+  .stat-item {
+    background: var(--bg); border-radius: 18px; padding: 24px 20px;
+    position: relative; overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-item:hover { background: #e4ecec; }
+  .stat-item:hover::before { opacity: 1; }
+
+  .s1::before { background: var(--p1); }
+  .s2::before { background: var(--p2); }
+  .s3::before { background: var(--p4); }
+  .s4::before { background: var(--p5); }
+
+  .stat-val { font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 5px; letter-spacing: -1px; }
+  .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .hero-card-bottom {
+    background: var(--bg); border-radius: 18px; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .market-label { font-size: 12px; font-weight: 600; color: var(--heading); margin-bottom: 2px; }
+  .market-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .flags { font-size: 20px; display: flex; gap: 5px; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 64px;
+    display: flex; align-items: center; gap: 32px;
+  }
+
+  .trust-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; font-weight: 500; }
+  .trust-divider { width: 1px; height: 16px; background: var(--border); flex-shrink: 0; }
+
+  .trust-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .trust-pill {
+    font-size: 12px; color: var(--body); font-weight: 400;
+    background: var(--bg); padding: 5px 14px;
+    border-radius: 100px; border: 1px solid var(--border); white-space: nowrap;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 96px 64px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--p1); margin-bottom: 16px;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 16px; height: 2px;
+    background: var(--p1); border-radius: 2px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3vw, 44px); font-weight: 800;
+    line-height: 1.1; letter-spacing: -1.5px;
+    color: var(--heading); margin-bottom: 14px;
+  }
+
+  .section-desc { font-size: 15px; color: var(--body); max-width: 440px; line-height: 1.75; font-weight: 300; }
+
+  /* ── SERVICES ── */
+  /* Tinted section using p1 very lightly */
+  .services {
+    background: #f2f1fd; /* very light violet tint */
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative circle behind section */
+  .services .deco-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(118,120,236,0.1);
+    top: -200px; right: -200px;
+    pointer-events: none;
+  }
+  .services .deco-circle-2 {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(118,120,236,0.07);
+    top: -50px; right: -50px;
+    pointer-events: none;
+  }
+
+  .services-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 48px;
+    position: relative; z-index: 2;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; position: relative; z-index: 2;
+  }
+
+  .service-card {
+    background: var(--white); border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 20px; padding: 32px 28px;
+    transition: all 0.28s; cursor: pointer; position: relative; overflow: hidden;
+  }
+
+  /* Colored top bar on each card */
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .sc-p1::before { background: var(--p1); }
+  .sc-p2::before { background: var(--p2); }
+  .sc-p3::before { background: var(--p3); }
+  .sc-p4::before { background: var(--p4); }
+  .sc-p5::before { background: var(--p5); }
+  .sc-p6::before { background: linear-gradient(90deg, var(--p1), var(--p2)); }
+
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
+
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 18px;
+  }
+
+  .service-card h3 { font-size: 16px; font-weight: 700; color: var(--heading); margin-bottom: 10px; letter-spacing: -0.3px; }
+  .service-card p { font-size: 13px; color: var(--body); line-height: 1.7; margin-bottom: 22px; font-weight: 300; }
+  .service-link { font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: gap 0.2s; }
+  .service-card:hover .service-link { gap: 9px; }
+
+  /* ── PROCESS ── */
+  .process {
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+
+  /* Gradient bar accent left side */
+  .process .side-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gradient);
+  }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-top: 52px;
+  }
+
+  .process-step {
+    padding: 30px 24px; background: var(--bg);
+    border-radius: 20px; border: 1px solid var(--border);
+    position: relative; transition: all 0.25s;
+  }
+
+  .process-step:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.07); transform: translateY(-3px); }
+
+  /* Numbered circle */
+  .step-num-circle {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    color: #fff; margin-bottom: 18px;
+  }
+
+  .step-dot { font-size: 22px; margin-bottom: 12px; }
+  .process-step h4 { font-size: 15px; font-weight: 700; color: var(--heading); margin-bottom: 8px; letter-spacing: -0.3px; }
+  .process-step p { font-size: 12px; color: var(--body); line-height: 1.7; font-weight: 300; }
+
+  /* ── PROOF ── */
+  /* Teal-tinted section */
+  .proof {
+    background: #edf9f7;
+    position: relative; overflow: hidden;
+  }
+
+  .proof .deco-dots {
+    position: absolute;
+    bottom: 40px; right: 60px;
+    width: 160px; height: 160px;
+    background-image: radial-gradient(circle, rgba(53,203,187,0.25) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 52px; }
+
+  .proof-card {
+    background: var(--white); border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 20px; padding: 30px 28px; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+
+  /* Subtle left border color */
+  .proof-card::before {
+    content: ''; position: absolute;
+    left: 0; top: 20%; bottom: 20%;
+    width: 3px; border-radius: 0 3px 3px 0;
+  }
+  .pc-1::before { background: var(--p1); }
+  .pc-2::before { background: var(--p3); }
+  .pc-3::before { background: var(--p5); }
+
+  .proof-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-3px); }
+
+  .proof-result {
+    font-size: 38px; font-weight: 800; letter-spacing: -2px;
+    background: var(--gradient); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 4px; line-height: 1;
+  }
+
+  .proof-metric { font-size: 11px; color: var(--muted); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 500; }
+  .proof-quote { font-size: 13px; color: var(--body); line-height: 1.7; margin-bottom: 22px; font-style: italic; font-weight: 300; padding-left: 14px; border-left: 2px solid #e0eeec; }
+  .proof-client { display: flex; align-items: center; gap: 10px; }
+  .proof-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .proof-name { font-size: 13px; font-weight: 600; color: var(--heading); }
+  .proof-co { font-size: 11px; color: var(--muted); }
+
+  /* ── CTA ── */
+  .cta-section { padding: 80px 64px; background: var(--white); }
+
+  .cta-box {
+    max-width: 1200px; margin: 0 auto;
+    background: var(--heading); border-radius: 28px;
+    padding: 64px 72px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 60px;
+    position: relative; overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient);
+  }
+
+  /* Decorative gradient circle inside CTA */
+  .cta-box .cta-orb {
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(118,120,236,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-box .cta-orb-2 {
+    position: absolute;
+    left: -60px; bottom: -80px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(53,203,187,0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box h2 {
+    font-size: clamp(26px, 2.8vw, 40px); font-weight: 800;
+    letter-spacing: -1.5px; color: #fff; margin-bottom: 10px; line-height: 1.1;
+  }
+  .cta-box p { font-size: 15px; color: rgba(255,255,255,0.5); max-width: 400px; font-weight: 300; line-height: 1.7; }
+  .cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; flex-shrink: 0; position: relative; z-index: 2; }
+  .cta-note { font-size: 11px; color: rgba(255,255,255,0.35); display: flex; align-items: center; gap: 5px; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 36px 64px; background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-links { display: flex; gap: 28px; list-style: none; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--heading); }
+  .footer-copy { font-size: 12px; color: var(--muted); font-weight: 300; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nawazish Tawab</div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Case Studies</a></li>
+    <li><a href="#">Free Tools</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Book a Free Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="dot-grid"></div>
+  <div class="accent-line"></div>
+
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for new clients · US · UAE · UK
+      </div>
+      <h1>
+        Performance Marketing<br>
+        That Drives<br>
+        <span class="gradient-text">Real Revenue</span>
+      </h1>
+      <p class="hero-desc">
+        I help eCommerce brands, SaaS companies, and service businesses scale profitably through Meta Ads, Google Ads, SEO, and full-funnel marketing strategy.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">
+          Book Free Strategy Call
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">
+          View Case Studies
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="stat-grid">
+        <div class="stat-item s1">
+          <div class="stat-val" style="color:var(--p1);">$14M+</div>
+          <div class="stat-lbl">Ad Spend Managed</div>
+        </div>
+        <div class="stat-item s2">
+          <div class="stat-val" style="color:var(--p2);">320%</div>
+          <div class="stat-lbl">Avg. ROAS Uplift</div>
+        </div>
+        <div class="stat-item s3">
+          <div class="stat-val" style="color:var(--p4);">85+</div>
+          <div class="stat-lbl">Brands Scaled</div>
+        </div>
+        <div class="stat-item s4">
+          <div class="stat-val" style="color:var(--p5);">7+</div>
+          <div class="stat-lbl">Years Experience</div>
+        </div>
+      </div>
+      <div class="hero-card-bottom">
+        <div>
+          <div class="market-label">Active across 4 markets</div>
+          <div class="market-sub">US · UAE · UK · International</div>
+        </div>
+        <div class="flags">🇺🇸 🇦🇪 🇬🇧 🌍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-label">Trusted by</span>
+  <div class="trust-divider"></div>
+  <div class="trust-pills">
+    <span class="trust-pill">eCommerce Brands</span>
+    <span class="trust-pill">SaaS Startups</span>
+    <span class="trust-pill">D2C Brands</span>
+    <span class="trust-pill">Service Businesses</span>
+    <span class="trust-pill">B2B Companies</span>
+    <span class="trust-pill">Scale-ups</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="deco-circle"></div>
+  <div class="deco-circle-2"></div>
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-tag">What I Do</div>
+        <h2 class="section-title">Full-Funnel Marketing<br>Built to Convert</h2>
+      </div>
+      <p class="section-desc">Every engagement is tied to business outcomes — not vanity metrics.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card sc-p1">
+        <div class="service-icon" style="background:rgba(118,120,236,0.1);">📣</div>
+        <h3>Meta Ads</h3>
+        <p>Profitable Facebook & Instagram campaigns using creative testing frameworks, audience segmentation, and CBO strategies proven at scale.</p>
+        <a href="#" class="service-link" style="color:var(--p1);">Learn more →</a>
+      </div>
+      <div class="service-card sc-p2">
+        <div class="service-icon" style="background:rgba(81,141,247,0.1);">🔍</div>
+        <h3>Google Ads</h3>
+        <p>Search, Shopping, and Performance Max campaigns optimised for ROAS with intent-based targeting that captures buyers at decision point.</p>
+        <a href="#" class="service-link" style="color:var(--p2);">Learn more →</a>
+      </div>
+      <div class="service-card sc-p3">
+        <div class="service-icon" style="background:rgba(44,177,227,0.1);">🎯</div>
+        <h3>TikTok Ads</h3>
+        <p>Native-first creative strategy and paid amplification on TikTok that drives awareness and measurable conversion for growth-stage brands.</p>
+        <a href="#" class="service-link" style="color:var(--p3);">Learn more →</a>
+      </div>
+      <div class="service-card sc-p4">
+        <div class="service-icon" style="background:rgba(53,203,187,0.1);">💼</div>
+        <h3>LinkedIn Ads</h3>
+        <p>B2B demand generation through precise LinkedIn targeting — driving qualified pipeline for SaaS and professional services at controlled CPL.</p>
+        <a href="#" class="service-link" style="color:var(--p4);">Learn more →</a>
+      </div>
+      <div class="service-card sc-p5">
+        <div class="service-icon" style="background:rgba(93,218,120,0.1);">📈</div>
+        <h3>SEO & Content</h3>
+        <p>Technical SEO, content strategy, and programmatic publishing that compounds organic traffic and builds domain authority month over month.</p>
+        <a href="#" class="service-link" style="color:var(--p5);">Learn more →</a>
+      </div>
+      <div class="service-card sc-p6">
+        <div class="service-icon" style="background:rgba(118,120,236,0.08);">⚙️</div>
+        <h3>Marketing Automation</h3>
+        <p>Email flows, CRM setup, and lead nurture sequences that convert subscribers into repeat buyers — on autopilot.</p>
+        <a href="#" class="service-link" style="color:var(--p1);">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="side-bar"></div>
+  <div class="container">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">From Audit to Scale in 4 Steps</h2>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num-circle" style="background:var(--p1);">01</div>
+        <div class="step-dot">🔎</div>
+        <h4>Discovery & Audit</h4>
+        <p>Deep dive into your accounts, funnels, and data to find the biggest revenue leaks and growth opportunities.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-circle" style="background:var(--p2);">02</div>
+        <div class="step-dot">📋</div>
+        <h4>Strategy Blueprint</h4>
+        <p>A custom 90-day action plan with clear KPI targets, budget recommendations, and channel prioritisation.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-circle" style="background:var(--p3);">03</div>
+        <div class="step-dot">🚀</div>
+        <h4>Execution & Testing</h4>
+        <p>Rapid deployment and structured A/B testing across creatives, audiences, and offers — scaling what works.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num-circle" style="background:var(--p4);">04</div>
+        <div class="step-dot">📊</div>
+        <h4>Optimise & Scale</h4>
+        <p>Weekly reporting and continuous optimisation tied to real ROAS and business growth metrics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof">
+  <div class="deco-dots"></div>
+  <div class="container">
+    <div class="section-tag">Client Results</div>
+    <h2 class="section-title">Numbers That Matter</h2>
+    <div class="proof-grid">
+      <div class="proof-card pc-1">
+        <div class="proof-result">4.8× ROAS</div>
+        <div class="proof-metric">Meta Ads · eCommerce · UAE</div>
+        <div class="proof-quote">Nawazish rebuilt our Meta campaigns from scratch. Within 90 days we went from barely breaking even to our most profitable quarter ever.</div>
+        <div class="proof-client">
+          <div class="proof-avatar" style="background:#f0effd; color:var(--p1);">AK</div>
+          <div><div class="proof-name">Ahmad K.</div><div class="proof-co">Fashion D2C Brand, Dubai</div></div>
+        </div>
+      </div>
+      <div class="proof-card pc-2">
+        <div class="proof-result">−42% CPL</div>
+        <div class="proof-metric">Google Ads · SaaS · US</div>
+        <div class="proof-quote">We were burning budget on broad match keywords. After the audit, our cost per lead dropped by nearly half with higher intent traffic.</div>
+        <div class="proof-client">
+          <div class="proof-avatar" style="background:#e8f4fc; color:var(--p3);">SR</div>
+          <div><div class="proof-name">Sarah R.</div><div class="proof-co">B2B SaaS Startup, New York</div></div>
+        </div>
+      </div>
+      <div class="proof-card pc-3">
+        <div class="proof-result">3× Organic</div>
+        <div class="proof-metric">SEO · Service Business · UK</div>
+        <div class="proof-quote">From 800 to 2,400 monthly organic visits in six months. The content cluster strategy was a game-changer for our lead volume.</div>
+        <div class="proof-client">
+          <div class="proof-avatar" style="background:#edfaf1; color:var(--p5);">JM</div>
+          <div><div class="proof-name">James M.</div><div class="proof-co">Legal Services, London</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-box">
+    <div class="cta-orb"></div>
+    <div class="cta-orb-2"></div>
+    <div style="position:relative;z-index:2;">
+      <h2>Ready to Scale Your<br><span class="gradient-text">Marketing ROI?</span></h2>
+      <p>Book a free 30-minute strategy call. I'll audit your biggest bottleneck and show you exactly where your next growth lever is.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#" class="btn-primary" style="font-size:15px;padding:15px 32px;white-space:nowrap;">
+        Book Free Strategy Call →
+      </a>
+      <div class="cta-note">
+        <svg width="11" height="11" fill="none" stroke="#5dda78" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        No commitment · Free for qualified businesses
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Nawazish Tawab</div>
+  <ul class="footer-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Case Studies</a></li>
+    <li><a href="#">Free Tools</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Nawazish Tawab. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
